@@ -1,35 +1,19 @@
-# pymongo-api
+# Проектная работа 4 спринта
 
-## Как запустить
+- `mongo-sharding/` — задание 2
+- `mongo-sharding-repl/` — задание 3
+- `sharding-repl-cache/` — задание 4, **используется для проверки**
+- `architecture.drawio` — схемы (задания 1, 5, 6)
 
-Запускаем mongodb и приложение
+## Запуск
 
 ```shell
+cd sharding-repl-cache
 docker compose up -d
 ```
 
-Заполняем mongodb данными
+Инициализация кластера и заполнение БД — по шагам в [sharding-repl-cache/README.md](sharding-repl-cache/README.md).
 
-```shell
-./scripts/mongo-init.sh
-```
+## Проверка
 
-## Как проверить
-
-### Если вы запускаете проект на локальной машине
-
-Откройте в браузере http://localhost:8080
-
-### Если вы запускаете проект на предоставленной виртуальной машине
-
-Узнать белый ip виртуальной машины
-
-```shell
-curl --silent http://ifconfig.me
-```
-
-Откройте в браузере http://<ip виртуальной машины>:8080
-
-## Доступные эндпоинты
-
-Список доступных эндпоинтов, swagger http://<ip виртуальной машины>:8080/docs
+http://localhost:8080 — JSON с `mongo_topology_type: Sharded`, `shards` (2 шарда по 3 реплики), `collections.helloDoc.documents_count: 1000`, `cache_enabled: true`.
